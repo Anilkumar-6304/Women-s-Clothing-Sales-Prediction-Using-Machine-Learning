@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Fashion Sales<br>Prediction System</h1>
+
+        <p>
+            Analyze women's fashion e-commerce data and predict units sold.
+        </p>
+
+        <p>
+            <a class="btn" href="/dashboard">Dashboard</a>
+            <a class="btn" href="/prediction">Predict Sales</a>
+        </p>
+    </div>
+</section>
+
+<section class="cards">
+
+    <div>
+        <h2>{{ total_products }}</h2>
+        <p>Products</p>
+    </div>
+
+    <div>
+        <h2>13</h2>
+        <p>Prediction Features</p>
+    </div>
+
+    <div>
+        <h2>ML</h2>
+        <p>Decision Tree</p>
+    </div>
+
+</section>
+
+{% endblock %}

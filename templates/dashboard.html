@@ -1,0 +1,749 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+    .dashboard-page {
+        width: 94%;
+        max-width: 1500px;
+        margin: 25px auto;
+    }
+
+    /* HEADER */
+
+    .dashboard-header {
+        margin-bottom: 25px;
+    }
+
+    .dashboard-header h1 {
+        margin: 0;
+        font-size: 34px;
+        font-weight: 700;
+        color: #172033;
+    }
+
+    .dashboard-header p {
+        margin-top: 7px;
+        color: #751a3e;
+        font-size: 15px;
+    }
+
+
+    /* KPI SECTION */
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .kpi-card {
+        background: white;
+        border-radius: 15px;
+        padding: 22px;
+        border: 1px solid #d73679;
+        box-shadow: 0 5px 18px rgba(68, 65, 65, 0.07);
+        min-height: 115px;
+    }
+
+    .kpi-card:hover {
+        transform: translateY(-3px);
+        transition: 0.2s;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+    }
+
+    .kpi-title {
+        font-size: 14px;
+        color: #667085;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .kpi-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #172033;
+        margin: 0;
+    }
+
+    .kpi-small {
+        margin-top: 6px;
+        font-size: 12px;
+        color: #98a2b3;
+    }
+
+
+    /* CHART GRID */
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+    }
+
+    .chart-card {
+        background: white;
+        border-radius: 16px;
+        padding: 22px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    }
+
+    .chart-card.full {
+        grid-column: 1 / -1;
+    }
+
+    .chart-title {
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0;
+        color: #172033;
+    }
+
+    .chart-description {
+        color: #2f3545;
+        font-size: 13px;
+        margin-top: 5px;
+        margin-bottom: 18px;
+    }
+
+    .chart-container {
+        position: relative;
+        height: 330px;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1100px) {
+
+        .kpi-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+    }
+
+    @media (max-width: 750px) {
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .chart-card.full {
+            grid-column: auto;
+        }
+
+        .kpi-grid {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+</style>
+
+
+<div class="dashboard-page">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+        <h1>Fashion Analytics Dashboard</h1>
+
+        <p>
+            Women's Clothing Sales & Machine Learning Analytics
+        </p>
+
+    </div>
+
+
+    <!-- KPI CARDS -->
+
+    <div class="kpi-grid">
+
+
+        <!-- KPI 1 -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Total Products
+            </div>
+
+            <p class="kpi-value">
+                {{ "{:,}".format(total_products) }}
+            </p>
+
+            <div class="kpi-small">
+                Products in dataset
+            </div>
+
+        </div>
+
+
+        <!-- KPI 2 -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Total Units Sold
+            </div>
+
+            <p class="kpi-value">
+                {{ "{:,}".format(total_units) }}
+            </p>
+
+            <div class="kpi-small">
+                Overall sales volume
+            </div>
+
+        </div>
+
+
+        <!-- KPI 3 -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Average Price
+            </div>
+
+            <p class="kpi-value">
+                ${{ "%.2f"|format(average_price) }}
+            </p>
+
+            <div class="kpi-small">
+                Average product price
+            </div>
+
+        </div>
+
+
+        <!-- KPI 4 -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Average Rating
+            </div>
+
+            <p class="kpi-value">
+                {{ "%.2f"|format(average_rating) }}
+            </p>
+
+            <div class="kpi-small">
+                Customer rating
+            </div>
+
+        </div>
+
+
+        <!-- KPI 5 -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Average Discount
+            </div>
+
+            <p class="kpi-value">
+                {{ "%.2f"|format(average_discount) }}%
+            </p>
+
+            <div class="kpi-small">
+                Average discount offered
+            </div>
+
+        </div>
+
+
+        <!-- KPI 6 -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Average Stock
+            </div>
+
+            <p class="kpi-value">
+                {{ "%.2f"|format(average_stock) }}
+            </p>
+
+            <div class="kpi-small">
+                Average inventory level
+            </div>
+
+        </div>
+
+
+        <!-- KPI 7 -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Average Reviews
+            </div>
+
+            <p class="kpi-value">
+                {{ "{:,.0f}".format(average_reviews) }}
+            </p>
+
+            <div class="kpi-small">
+                Average review count
+            </div>
+
+        </div>
+
+
+        <!-- KPI 8 -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Average Return Rate
+            </div>
+
+            <p class="kpi-value">
+                {{ "%.2f"|format(average_return_rate) }}%
+            </p>
+
+            <div class="kpi-small">
+                Average product return rate
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHARTS -->
+
+    <div class="dashboard-grid">
+
+
+        <!-- LINE CHART -->
+
+        <div class="chart-card full">
+
+            <h2 class="chart-title">
+                Units Sold by Category
+            </h2>
+
+            <div class="chart-description">
+                Category-wise sales performance
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="lineChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORY BAR -->
+
+        <div class="chart-card">
+
+            <h2 class="chart-title">
+                Category Performance
+            </h2>
+
+            <div class="chart-description">
+                Total units sold by clothing category
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="categoryChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEASON -->
+
+        <div class="chart-card">
+
+            <h2 class="chart-title">
+                Seasonal Sales Distribution
+            </h2>
+
+            <div class="chart-description">
+                Units sold across different seasons
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="seasonChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBCATEGORY -->
+
+        <div class="chart-card">
+
+            <h2 class="chart-title">
+                Top 10 Subcategories
+            </h2>
+
+            <div class="chart-description">
+                Best performing clothing subcategories
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="subcategoryChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- STYLE -->
+
+        <div class="chart-card">
+
+            <h2 class="chart-title">
+                Top 10 Styles
+            </h2>
+
+            <div class="chart-description">
+                Best performing fashion styles
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="styleChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+
+    /* DATA FROM FLASK */
+
+    const categoryNames =
+        {{ category_names | tojson }};
+
+    const categoryValues =
+        {{ category_values | tojson }};
+
+
+    const seasonNames =
+        {{ season_names | tojson }};
+
+    const seasonValues =
+        {{ season_values | tojson }};
+
+
+    const subcatNames =
+        {{ subcat_names | tojson }};
+
+    const subcatValues =
+        {{ subcat_values | tojson }};
+
+
+    const styleNames =
+        {{ style_names | tojson }};
+
+    const styleValues =
+        {{ style_values | tojson }};
+
+
+
+    /* LINE CHART */
+
+    new Chart(
+        document.getElementById("lineChart"),
+        {
+
+            type: "line",
+
+            data: {
+
+                labels: categoryNames,
+
+                datasets: [{
+
+                    label: "Units Sold",
+
+                    data: categoryValues,
+
+                    borderWidth: 3,
+
+                    tension: 0.35,
+
+                    fill: false,
+
+                    pointRadius: 5,
+
+                    pointHoverRadius: 8
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: true
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        title: {
+
+                            display: true,
+
+                            text: "Units Sold"
+
+                        }
+
+                    },
+
+                    x: {
+
+                        title: {
+
+                            display: true,
+
+                            text: "Category"
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+
+    /* CATEGORY BAR CHART */
+
+    new Chart(
+        document.getElementById("categoryChart"),
+        {
+
+            type: "bar",
+
+            data: {
+
+                labels: categoryNames,
+
+                datasets: [{
+
+                    label: "Units Sold",
+
+                    data: categoryValues,
+
+                    borderWidth: 1
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+
+    /* SEASON DOUGHNUT */
+
+    new Chart(
+        document.getElementById("seasonChart"),
+        {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: seasonNames,
+
+                datasets: [{
+
+                    label: "Units Sold",
+
+                    data: seasonValues,
+
+                    borderWidth: 2
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom"
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+
+    /* SUBCATEGORY */
+
+    new Chart(
+        document.getElementById("subcategoryChart"),
+        {
+
+            type: "bar",
+
+            data: {
+
+                labels: subcatNames,
+
+                datasets: [{
+
+                    label: "Units Sold",
+
+                    data: subcatValues,
+
+                    borderWidth: 1
+
+                }]
+
+            },
+
+            options: {
+
+                indexAxis: "y",
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    x: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+
+    /* STYLE */
+
+    new Chart(
+        document.getElementById("styleChart"),
+        {
+
+            type: "bar",
+
+            data: {
+
+                labels: styleNames,
+
+                datasets: [{
+
+                    label: "Units Sold",
+
+                    data: styleValues,
+
+                    borderWidth: 1
+
+                }]
+
+            },
+
+            options: {
+
+                indexAxis: "y",
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    x: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+</script>
+
+
+{% endblock %}
